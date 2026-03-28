@@ -37,6 +37,23 @@
             var inStock = SearchProducts(catalog, p => p.Stock > 0);
             var clothingUnder100 = SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100);
             #endregion
+
+            #region Task03:1
+            static void PrintReport(List<Product> products, Action<Product> action)
+            {
+                foreach (var product in products)
+                {
+                    action(product);
+                }
+            }
+            Console.WriteLine("--- Short Report ---");
+            PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+
+            Console.WriteLine("\n--- Detailed Report ---");
+            PrintReport(catalog, p =>
+                Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}")
+            ); 
+            #endregion
         }
     }
 }
