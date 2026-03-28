@@ -52,8 +52,35 @@
             Console.WriteLine("\n--- Detailed Report ---");
             PrintReport(catalog, p =>
                 Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}")
-            ); 
+            );
             #endregion
+
+            #region Task03:2
+            static List<T> TransformProducts<T>(List<Product> products, Func<Product, T> transform)
+            {
+                List<T> result = new();
+
+                foreach (var product in products)
+                {
+                    result.Add(transform(product));
+                }
+
+                return result;
+            }
+            var summary = TransformProducts(catalog, p => $"{p.Name} (${p.Price})");
+
+            Console.WriteLine("\n--- Summary List ---");
+            summary.ForEach(Console.WriteLine);
+
+            var labels = TransformProducts(catalog, p =>
+            $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}"
+);
+
+            Console.WriteLine("\n--- Price Labels ---");
+            labels.ForEach(Console.WriteLine); 
+            #endregion
+
+
         }
     }
 }
